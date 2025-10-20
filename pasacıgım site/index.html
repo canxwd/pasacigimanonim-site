@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>PAŞACIĞIM ANONİM ŞİRKETLERİ</title>
+<style>
+  :root{
+    --bg:#071016;
+    --black:#050405;
+    --accent-1:#7fe8d7; /* su yeşili / turkuaz */
+    --accent-2:#9bffdd; /* hafif parıltı */
+    --accent-3:#5ee3b8; /* daha koyu yeşil ton */
+    --muted:#9aa6ad;
+    --glass: rgba(255,255,255,0.04);
+    --card-shadow: 0 10px 40px rgba(3,6,10,0.7);
+    font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  }
+
+  html,body{
+    height:100%;
+    margin:0;
+    background: radial-gradient(1200px 600px at 10% 10%, rgba(10,30,35,0.45), transparent 10%),
+                linear-gradient(180deg, rgba(2,6,8,1) 0%, rgba(7,10,16,1) 100%);
+    color:var(--muted);
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+  }
+
+  .wrap{
+    min-height:100vh;
+    display:grid;
+    place-items:center;
+    padding:40px 24px;
+    box-sizing:border-box;
+  }
+
+  .card {
+    width:min(920px, 96vw);
+    background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.04));
+    border-radius:18px;
+    box-shadow: var(--card-shadow);
+    padding:48px;
+    display:flex;
+    gap:36px;
+    align-items:center;
+    justify-content:center;
+    position:relative;
+    overflow:visible;
+    border:1px solid rgba(127,232,215,0.06);
+  }
+
+  /* infinity glow behind the image */
+  .infinity {
+    position:absolute;
+    left:50%;
+    top:30px;
+    transform:translateX(-50%) rotate(0deg);
+    width:420px;
+    height:160px;
+    pointer-events:none;
+    filter: blur(20px) saturate(120%);
+    opacity:0.28;
+    mix-blend-mode:screen;
+    animation: floatInfinity 6s ease-in-out infinite alternate;
+  }
+  @keyframes floatInfinity{
+    from{ transform:translateX(-50%) translateY(0) rotate(-6deg) scale(1); opacity:0.28;}
+    to  { transform:translateX(-50%) translateY(-10px) rotate(6deg) scale(1.02); opacity:0.45;}
+  }
+
+  .content {
+    display:flex;
+    gap:36px;
+    align-items:center;
+    z-index:3;
+    width:100%;
+    justify-content:center;
+    flex-direction:column;
+    text-align:center;
+  }
+
+  .portrait-wrap{
+    width:320px;
+    height:420px;
+    border-radius:14px;
+    overflow:hidden;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    position:relative;
+    box-shadow: 0 8px 30px rgba(3,6,10,0.6), inset 0 1px 0 rgba(255,255,255,0.02);
+    border:1px solid rgba(127,232,215,0.08);
+    background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.06));
+  }
+
+  /* slight fog / film effect over portrait to match gönderdiğin foto */
+  .portrait-wrap::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(0,0,0,0.03));
+    mix-blend-mode:overlay;
+    pointer-events:none;
+  }
+
+  .portrait{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+    transform: translateY(0);
+    transition: transform 450ms cubic-bezier(.2,.9,.3,1);
+    filter: contrast(0.96) saturate(0.9) brightness(0.98);
+  }
+  .portrait-wrap:hover .portrait{ transform: translateY(-6px) scale(1.01); }
+
+  /* soft rim glow */
+  .rim {
+    position:absolute;
+    inset: -6px;
+    background: conic-gradient(from 90deg, rgba(127,232,215,0.06), rgba(95,227,184,0.04));
+    filter: blur(18px);
+    z-index:1;
+    opacity:0.9;
+    pointer-events:none;
+  }
+
+  h1{
+    font-size:20px;
+    letter-spacing:2px;
+    margin:18px 0 6px 0;
+    color:var(--muted);
+    text-transform:uppercase;
+  }
+
+  .brand{
+    font-weight:800;
+    font-size:20px;
+    color:white;
+    letter-spacing:1px;
+    display:block;
+    line-height:1;
+  }
+
+  .big-text{
+    margin-top:6px;
+    font-size:20px;
+    color:var(--accent-1);
+    text-transform:uppercase;
+    font-weight:700;
+    letter-spacing:2px;
+    text-shadow:
+      0 0 18px rgba(127,232,215,0.14),
+      0 2px 12px rgba(3,6,10,0.6);
+    animation: glow 2.6s ease-in-out infinite;
+  }
+  @keyframes glow{
+    0%{ text-shadow:0 0 6px rgba(127,232,215,0.06), 0 2px 8px rgba(0,0,0,0.6); color:var(--accent-2); transform:translateY(0);}
+    50%{ text-shadow:0 0 24px rgba(127,232,215,0.35), 0 8px 30px rgba(0,0,0,0.55); color:var(--accent-1); transform:translateY(-2px);}
+    100%{ text-shadow:0 0 6px rgba(127,232,215,0.06), 0 2px 8px rgba(0,0,0,0.6); color:var(--accent-3); transform:translateY(0);}
+  }
+
+  .sub{
+    margin-top:8px;
+    color:rgba(255,255,255,0.55);
+    font-size:13px;
+    letter-spacing:0.6px;
+  }
+
+  .contact {
+    margin-top:18px;
+    display:flex;
+    gap:12px;
+    align-items:center;
+    justify-content:center;
+    font-size:14px;
+  }
+
+  .btn {
+    padding:10px 14px;
+    border-radius:10px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.06));
+    border:1px solid rgba(127,232,215,0.08);
+    color:var(--accent-1);
+    text-decoration:none;
+    font-weight:600;
+    box-shadow: 0 6px 22px rgba(3,6,10,0.55);
+    transition: transform .16s ease, box-shadow .16s ease;
+  }
+  .btn:hover{ transform: translateY(-4px); box-shadow: 0 10px 30px rgba(3,6,10,0.7); }
+
+  /* small decorative corner marks */
+  .corner {
+    position:absolute;
+    width:18px;
+    height:18px;
+    z-index:4;
+    opacity:0.9;
+  }
+  .corner.tl{ left:16px; top:12px; transform:rotate(0deg); }
+  .corner.br{ right:16px; bottom:12px; transform:rotate(180deg); }
+
+  /* responsive */
+  @media (max-width:760px){
+    .card{ padding:28px; }
+    .portrait-wrap{ width:260px; height:350px; }
+    .infinity{ width:320px; height:120px; top:10px; }
+  }
+
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card" role="main" aria-label="Paşacığım Anonim Şirketleri kardı">
+      <!-- infinity svg glow -->
+      <svg class="infinity" viewBox="0 0 600 200" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+        <defs>
+          <linearGradient id="g1" x1="0" x2="1">
+            <stop offset="0" stop-color="rgba(127,232,215,0.18)"/>
+            <stop offset="0.5" stop-color="rgba(95,227,184,0.22)"/>
+            <stop offset="1" stop-color="rgba(127,232,215,0.18)"/>
+          </linearGradient>
+        </defs>
+        <path d="M120 100 C40 40, 200 40, 260 100 C320 160, 460 160, 520 100 C580 40, 440 40, 380 100 C320 160, 180 160, 120 100 Z"
+              fill="url(#g1)" opacity="0.65"/>
+      </svg>
+
+      <div class="content">
+        <div class="portrait-wrap" title="Paşacı"/>
+          <div class="rim"></div>
+          <!-- DEĞİŞTİR: pasacigim.jpg yerine kendi dosya adını koy -->
+          <img class="portrait" src="pasacigim.jpg" alt="Paşacı resmi">
+        </div>
+
+        <div class="text-block">
+          <h1 class="brand">PAŞACIĞIM ANONİM ŞİRKETLERİ</h1>
+          <div class="big-text">LTD. ŞTİ. TİC. SAN. END.</div>
+          <div class="sub">Sade — ambiyanslı — GitHub Pages hazır</div>
+
+          <div class="contact">
+            <a class="btn" href="https://www.instagram.com/cancashh" target="_blank" rel="noopener noreferrer">İletişim: Instagram</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- decorative corners -->
+      <svg class="corner tl" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M2 20 L2 6 L8 2 L20 2" stroke="rgba(127,232,215,0.12)" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <svg class="corner br" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M22 4 L22 18 L16 22 L4 22" stroke="rgba(127,232,215,0.12)" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+  </div>
+</body>
+</html>
